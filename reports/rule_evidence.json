@@ -1,0 +1,248 @@
+{
+  "policy_version": "1.0.0",
+  "provider": "mock",
+  "dataset_sha256_12": "55c2c98a1b9b",
+  "rules": {
+    "R1-vision": {
+      "reason": "Image input needs a vision-capable model; text models cannot read the invoice image.",
+      "tier": "vision",
+      "stages": [
+        "classify",
+        "extract"
+      ],
+      "n_cases": 2,
+      "cases": [
+        "V01",
+        "V02"
+      ],
+      "workflow_correct_pct": 100.0,
+      "baseline_small_correct_pct": 0.0,
+      "baseline_medium_correct_pct": 0.0,
+      "baseline_large_correct_pct": 0.0
+    },
+    "R2-high-risk": {
+      "reason": "Legal/fraud/regulator wording or very high order value: use the strongest tier and always require approval.",
+      "tier": "large",
+      "stages": [
+        "classify",
+        "extract",
+        "decide"
+      ],
+      "n_cases": 5,
+      "cases": [
+        "C02",
+        "R11",
+        "R12",
+        "R23",
+        "R25"
+      ],
+      "workflow_correct_pct": 100.0,
+      "baseline_small_correct_pct": 40.0,
+      "baseline_medium_correct_pct": 100.0,
+      "baseline_large_correct_pct": 100.0
+    },
+    "R3-grace-zone": {
+      "reason": "Gold-customer discretionary window needs judgement; medium applies the strict window and wrongly denies.",
+      "tier": "large",
+      "stages": [
+        "decide"
+      ],
+      "n_cases": 1,
+      "cases": [
+        "R13"
+      ],
+      "workflow_correct_pct": 100.0,
+      "baseline_small_correct_pct": 0.0,
+      "baseline_medium_correct_pct": 0.0,
+      "baseline_large_correct_pct": 100.0
+    },
+    "R4-subscription": {
+      "reason": "Prorated cancellations need plan length and days used; small tier cannot extract them.",
+      "tier": "medium",
+      "stages": [
+        "extract"
+      ],
+      "n_cases": 4,
+      "cases": [
+        "S01",
+        "S02",
+        "S03",
+        "S04"
+      ],
+      "workflow_correct_pct": 100.0,
+      "baseline_small_correct_pct": 25.0,
+      "baseline_medium_correct_pct": 100.0,
+      "baseline_large_correct_pct": 100.0
+    },
+    "R5-medium-risk": {
+      "reason": "Order value >= 10,000 INR: pay for a more careful extraction.",
+      "tier": "medium",
+      "stages": [
+        "classify",
+        "extract"
+      ],
+      "n_cases": 6,
+      "cases": [
+        "R08",
+        "R09",
+        "R10",
+        "R24",
+        "R26",
+        "S03"
+      ],
+      "workflow_correct_pct": 100.0,
+      "baseline_small_correct_pct": 66.7,
+      "baseline_medium_correct_pct": 100.0,
+      "baseline_large_correct_pct": 100.0
+    },
+    "R6-multi-amount": {
+      "reason": "3+ currency amounts (line items, shipping): small tier mislabels which amount is the total or the request.",
+      "tier": "medium",
+      "stages": [
+        "classify",
+        "extract"
+      ],
+      "n_cases": 2,
+      "cases": [
+        "R07",
+        "R30"
+      ],
+      "workflow_correct_pct": 100.0,
+      "baseline_small_correct_pct": 0.0,
+      "baseline_medium_correct_pct": 100.0,
+      "baseline_large_correct_pct": 100.0
+    },
+    "DEFAULT:classify": {
+      "reason": "Scoped label prediction; small tier is evaluated as sufficient for clear text (see report, classification).",
+      "tier": "small",
+      "stages": [
+        "classify"
+      ],
+      "n_cases": 35,
+      "cases": [
+        "C01",
+        "C03",
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R28",
+        "R29",
+        "S01",
+        "S02",
+        "S04",
+        "U01",
+        "U03",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X05",
+        "X06"
+      ],
+      "workflow_correct_pct": 94.3,
+      "baseline_small_correct_pct": 65.7,
+      "baseline_medium_correct_pct": 94.3,
+      "baseline_large_correct_pct": 94.3
+    },
+    "DEFAULT:extract": {
+      "reason": "Single-order field extraction with <=2 amounts; small tier evaluated as sufficient (see report, extraction).",
+      "tier": "small",
+      "stages": [
+        "extract"
+      ],
+      "n_cases": 23,
+      "cases": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R28",
+        "R29",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X06"
+      ],
+      "workflow_correct_pct": 91.3,
+      "baseline_small_correct_pct": 60.9,
+      "baseline_medium_correct_pct": 91.3,
+      "baseline_large_correct_pct": 91.3
+    },
+    "DEFAULT:decide": {
+      "reason": "Policy application needs more than the small tier: small ignores prior-remedy text (see report, policy_decision).",
+      "tier": "medium",
+      "stages": [
+        "decide"
+      ],
+      "n_cases": 32,
+      "cases": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R24",
+        "R26",
+        "R28",
+        "R29",
+        "R30",
+        "S01",
+        "S02",
+        "S03",
+        "V01",
+        "V02",
+        "X01",
+        "X02",
+        "X03",
+        "X04",
+        "X06"
+      ],
+      "workflow_correct_pct": 93.8,
+      "baseline_small_correct_pct": 53.1,
+      "baseline_medium_correct_pct": 90.6,
+      "baseline_large_correct_pct": 87.5
+    }
+  }
+}

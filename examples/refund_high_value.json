@@ -1,0 +1,14 @@
+{
+  "case_id": "DEMO-2",
+  "customer_id": "ravi@example.com",
+  "customer_tier": "standard",
+  "channel": "email",
+  "received_at": "2026-12-20",
+  "text": "Order #L2001, my laptop has a cracked screen. I paid Rs. 72,000 and want a full refund of Rs. 72,000.",
+  "order_record": {
+    "order_id": "L2001",
+    "total": 72000,
+    "refunded_so_far": 0,
+    "purchase_date": "2026-12-08"
+  }
+}

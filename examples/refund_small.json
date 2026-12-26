@@ -1,0 +1,14 @@
+{
+  "case_id": "DEMO-1",
+  "customer_id": "asha@example.com",
+  "customer_tier": "standard",
+  "channel": "email",
+  "received_at": "2026-12-20",
+  "text": "Hi, my order #A1001 arrived damaged. I paid Rs. 1,299 in total and want a refund of Rs. 1,299.",
+  "order_record": {
+    "order_id": "A1001",
+    "total": 1299,
+    "refunded_so_far": 0,
+    "purchase_date": "2026-12-10"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "DEMO-6",
+  "customer_id": "y@example.com",
+  "customer_tier": "gold",
+  "channel": "email",
+  "received_at": "2026-12-20",
+  "text": "Your service is terrible and I am furious. I will take legal action if this is not resolved today."
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "DEMO-7",
+  "customer_id": "z@example.com",
+  "customer_tier": "standard",
+  "channel": "email",
+  "received_at": "2026-12-20",
+  "text": "I want to cancel my subscription #SUB-5001. I was billed Rs. 1,200 for a 30-day plan and used it for only 12 days. Please refund the unused days.",
+  "order_record": {
+    "order_id": "SUB-5001",
+    "total": 1200,
+    "refunded_so_far": 0,
+    "purchase_date": "2026-12-08"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "DEMO-5",
+  "customer_id": "x@example.com",
+  "customer_tier": "standard",
+  "channel": "form",
+  "received_at": "2026-12-20",
+  "text": "Please update my delivery address and phone number on my profile."
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "DEMO-3",
+  "customer_id": "meera@example.com",
+  "customer_tier": "standard",
+  "channel": "email",
+  "received_at": "2026-12-20",
+  "text": "Order #A1006: I paid Rs. 3,500 for two items and one item arrived broken. I want a refund of Rs. 1,200 only.",
+  "order_record": {
+    "order_id": "A1006",
+    "total": 3500,
+    "refunded_so_far": 0,
+    "purchase_date": "2026-12-15"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "case_id": "DEMO-4",
+  "customer_id": "kiran@example.com",
+  "customer_tier": "standard",
+  "channel": "chat",
+  "received_at": "2026-12-20",
+  "text": "Order #A1004 never arrived on time, it was very late and I was charged Rs. 899. Please refund Rs. 899.",
+  "order_record": {
+    "order_id": "A1004",
+    "total": 899,
+    "refunded_so_far": 0,
+    "purchase_date": "2026-11-30"
+  }
+}
